@@ -1,0 +1,6 @@
+model,search_method,scoring,cv_strategy,n_iter_requested,n_iter_executed,best_cv_pr_auc,best_parameters
+Logistic Regression,RandomizedSearchCV,average_precision,5-fold StratifiedKFold,1,1,0.5199668541814529,"{'model__solver': 'liblinear', 'model__C': 0.1}"
+Decision Tree,RandomizedSearchCV,average_precision,5-fold StratifiedKFold,1,1,0.5484967158397696,"{'model__min_samples_split': 30, 'model__min_samples_leaf': 10, 'model__max_depth': None}"
+Random Forest,RandomizedSearchCV,average_precision,5-fold StratifiedKFold,1,1,0.5668822231953838,"{'model__n_estimators': 300, 'model__min_samples_leaf': 8, 'model__max_features': 0.7, 'model__max_depth': None}"
+Hist Gradient Boosting,RandomizedSearchCV,average_precision,5-fold StratifiedKFold,1,1,0.57151195091438,"{'model__max_leaf_nodes': 15, 'model__max_iter': 100, 'model__learning_rate': 0.12, 'model__l2_regularization': 0}"
+Support Vector Machine,RandomizedSearchCV,average_precision,5-fold StratifiedKFold,1,1,0.5300872013809126,"{'model__kernel': 'rbf', 'model__gamma': 'auto', 'model__C': 5}"

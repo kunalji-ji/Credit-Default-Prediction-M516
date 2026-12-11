@@ -1,0 +1,12 @@
+flowchart TD
+    A[UCI Credit Default Dataset] --> B[Download and Data Audit]
+    B --> C[Feature Engineering]
+    C --> D[Stratified Train/Test Split]
+    D --> E[Preprocessing Pipeline]
+    E --> F[Baseline Models]
+    E --> G[Randomized Hyperparameter Search]
+    F --> H[Evaluation]
+    G --> H
+    H --> I[Fairness and Explainability Analysis]
+    I --> J[Saved Model and Metrics]
+    J --> K[Streamlit Decision-Support App]

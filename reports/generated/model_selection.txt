@@ -1,0 +1,4 @@
+Selected model: Hist Gradient Boosting
+Selection criterion: highest mean 5-fold cross-validation average precision
+Best CV PR-AUC: 0.571512
+The holdout test set was used only for final evaluation, not model selection.
