@@ -3,7 +3,7 @@
 **Student:** Kunal Singh | **Student ID:** GH1039524  
 **Module:** M516 Business Project in Big Data & AI, GISMA University of Applied Sciences  
 **Repository:** https://github.com/kunalji-ji/Credit-Default-Prediction-M516  
-**Video demonstration (3-5 min):** `PASTE VIDEO URL HERE`  
+**Video demonstration (3-5 min):** [https://youtu.be/O0WNZLZXDcE](https://youtu.be/O0WNZLZXDcE)  
 **Dataset:** UCI "Default of Credit Card Clients" (Yeh and Lien, 2009), 30,000 customers, 23 predictors  
 https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients
 
