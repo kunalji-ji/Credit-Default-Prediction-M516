@@ -20,11 +20,11 @@ How well can supervised models predict next-month credit-card default from repay
 7. Serves the model in a Streamlit app.
 
 ## Architecture and pipeline
-These are Figures 1 and 2 of the report (`docs/figures/`). The step-by-step diagram source is `docs/architecture.mmd`.
+These are Figures 1 and 2 of the report. Figure 1 is `docs/figures/fig_architecture.png`; Figure 2 is `docs/architecture.png`, rendered from `docs/architecture.mmd`.
 
 ![System architecture](docs/figures/fig_architecture.png)
 
-![Pipeline flow](docs/figures/fig_flow.png)
+![Pipeline flow](docs/architecture.png)
 
 ## Run it
 ```bash
