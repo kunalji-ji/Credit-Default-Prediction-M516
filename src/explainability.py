@@ -1,3 +1,4 @@
+"""Legacy helper from the first version of the project, kept for reference. It is not used by train.py; the current pipeline uses src/analysis.py."""
 from pathlib import Path
 import pandas as pd
 from sklearn.inspection import permutation_importance

@@ -55,7 +55,8 @@ with tab2:
         row.update({f"BILL_AMT{i + 1}": v for i, v in enumerate(bills)})
         row.update({f"PAY_AMT{i + 1}": v for i, v in enumerate(paid)})
         prob = float(model.predict_proba(engineer_features(pd.DataFrame([row])))[:, 1][0])
-        threshold = float(Path("models/threshold.txt").read_text())
+        threshold_file = Path("models/threshold.txt")
+        threshold = float(threshold_file.read_text()) if threshold_file.exists() else 0.5
         st.metric("Estimated probability of default next month", f"{prob:.1%}")
         if prob >= threshold:
             st.error(f"FLAG for review: probability is above the cost-based threshold ({threshold:.1%}).")
