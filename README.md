@@ -19,6 +19,13 @@ How well can supervised models predict next-month credit-card default from repay
 6. Reports bootstrap confidence intervals, a feature ablation, calibration, a fairness audit (sex, age) with three mitigation strategies, and SHAP / permutation explanations.
 7. Serves the model in a Streamlit app.
 
+## Architecture and pipeline
+These are Figures 1 and 2 of the report (`docs/figures/`). The step-by-step diagram source is `docs/architecture.mmd`.
+
+![System architecture](docs/figures/fig_architecture.png)
+
+![Pipeline flow](docs/figures/fig_flow.png)
+
 ## Run it
 ```bash
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
