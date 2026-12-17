@@ -43,8 +43,8 @@ The saved `.joblib` models were written with these versions. If loading them fai
 | `train.py` | reproducible entry point |
 | `app.py` | Streamlit interface |
 | `tests/` | unit tests |
-| `data/` | the UCI Excel workbook (`credit_card_clients.xls`) |
-| `models/` | saved tuned models, selected model (`best_model.joblib`) and decision threshold (`threshold.txt`) |
+| `data/` | the UCI Excel workbook (`credit_card_clients.xls`) and `data/README.md` (source, columns) |
+| `models/` | saved tuned models, selected model (`best_model.joblib`), decision threshold (`threshold.txt`) and `models/README.md` (what each file is) |
 | `reports/generated/` | every table and figure used in the report, plus the tuning logs |
 | `docs/` | architecture diagram source and figures; `report_results_template.md` is the original template, kept for reference |
 | `requirements.txt` | Python packages (minimum versions) |
