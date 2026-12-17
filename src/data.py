@@ -33,8 +33,8 @@ def download_dataset(force=False):
         return destination
     except Exception as exc:
         raise FileNotFoundError(
-            "Dataset not found. Put the UCI Excel workbook in the data folder. "
-            "Accepted names are listed in data/README.md. If downloading fails, use the local file. "
+            "Dataset not found. Put the UCI Excel workbook in the data folder "
+            "(accepted names: see LOCAL_NAMES in src/data.py). "
             f"Original download error: {exc}"
         ) from exc
 

@@ -1,0 +1,13 @@
+trial,cv_pr_auc,cv_std,parameters
+0,0.5121266924257206,0.013342813500884976,"{'model__class_weight': None, 'model__C': 0.001}"
+1,0.5101697472573125,0.01389505086731547,"{'model__class_weight': 'balanced', 'model__C': 0.001}"
+2,0.5114497488879762,0.014647355401396878,"{'model__class_weight': None, 'model__C': 0.01}"
+3,0.5074554675462135,0.015342599382453083,"{'model__class_weight': 'balanced', 'model__C': 0.01}"
+4,0.5108171379077029,0.015126608854262317,"{'model__class_weight': None, 'model__C': 0.1}"
+5,0.506794069800271,0.01589292711782092,"{'model__class_weight': 'balanced', 'model__C': 0.1}"
+6,0.5106851022845296,0.015230466687714697,"{'model__class_weight': None, 'model__C': 1}"
+7,0.5067175665438958,0.015997025656137153,"{'model__class_weight': 'balanced', 'model__C': 1}"
+8,0.5106757595942562,0.015251187304342096,"{'model__class_weight': None, 'model__C': 10}"
+9,0.5066917036590682,0.016022203402829508,"{'model__class_weight': 'balanced', 'model__C': 10}"
+10,0.5106733205672425,0.01525074780990161,"{'model__class_weight': None, 'model__C': 100}"
+11,0.5067292205580679,0.016041248448063962,"{'model__class_weight': 'balanced', 'model__C': 100}"

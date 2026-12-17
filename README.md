@@ -1,68 +1,59 @@
-# Fairness-Aware and Explainable Credit Default Prediction
+# Cost-Sensitive, Fair and Explainable Credit Default Prediction
 
-**Student:** Kunal Singh  
-**Student ID:** GH1039524  
-**Module:** M516 – Business Project in Big Data & AI  
-**Institution:** GISMA University of Applied Sciences
+**Student:** Kunal Singh | **Student ID:** GH1039524  
+**Module:** M516 Business Project in Big Data & AI, GISMA University of Applied Sciences  
+**Repository:** https://github.com/kunalji-ji/Credit-Default-Prediction-M516  
+**Video demonstration (3-5 min):** `PASTE VIDEO URL HERE`  
+**Dataset:** UCI "Default of Credit Card Clients" (Yeh and Lien, 2009), 30,000 customers, 23 predictors  
+https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients
 
 ## Research question
-How effectively can supervised machine-learning models identify next-month credit-card default risk from historical repayment and billing behaviour, and how do model tuning and group-level error analysis affect the interpretation of those predictions?
+How well can supervised models predict next-month credit-card default from repayment and billing history, how much does hyper-parameter tuning change the answer, and what happens when predictions are turned into cost-aware, fairness-checked decisions?
 
-## Dataset
-UCI Machine Learning Repository: Default of Credit Card Clients  
-Direct dataset page: https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients  
-Direct archive used by the downloader: https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip
+## What the project does
+1. Audits and cleans the data (undocumented category codes merged; no missing values or duplicates).
+2. Engineers 8 behavioural features (delay counts, bill-to-limit ratio, payment-to-bill ratio, ...).
+3. Tunes **five** models (logistic regression, decision tree, random forest, histogram gradient boosting, SVM) with random search, 5-fold stratified CV and PR-AUC as objective (122 configurations in total).
+4. Selects the model by cross-validated PR-AUC only; the 6,000-row test set is used once.
+5. Chooses a decision threshold from a stated cost ratio (missed default = 5 x false alarm) on out-of-fold training data.
+6. Reports bootstrap confidence intervals, a feature ablation, calibration, a fairness audit (sex, age) with three mitigation strategies, and SHAP / permutation explanations.
+7. Serves the model in a Streamlit app.
 
-The dataset is downloaded automatically. Do not redistribute the dataset without checking the UCI terms.
-
-## Environment and run
-Python 3.10+ recommended.
-
+## Run it
 ```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python train.py --n-iter 8
+python train.py          # about 25-30 min on one CPU core; resumable, every trial is logged
 streamlit run app.py
+pytest -q                # unit tests for the feature engineering
 ```
+The dataset is included in `data/` and is downloaded from UCI if missing.
 
-The first training run may take several minutes. SVM and model search can be computationally expensive. Reduce `--n-iter` for a quick smoke test. The default is 8 random parameter combinations per model, evaluated using five-fold stratified cross-validation. Use `--n-iter 1` for a quick pipeline smoke test; use the required/full setting for the final experiment.
+Tested with Python 3.13, scikit-learn 1.9.1, pandas 3.0.5, numpy 2.5.3, shap 0.54.1, streamlit 1.68.0 (see `requirements.txt` for minimum versions).
 
-## Project structure
-- `src/data.py`: UCI download, loading and data audit.
-- `src/features.py`: domain-informed feature engineering.
-- `src/models.py`: preprocessing pipelines, five models, randomized hyperparameter search and metrics.
-- `src/evaluate.py`: confusion matrix, ROC and precision-recall plots.
-- `src/fairness.py`: group-level selection-rate, true-positive-rate and false-positive-rate comparison.
-- `src/explainability.py`: permutation-based global feature importance.
-- `train.py`: reproducible training entry point.
-- `app.py`: Streamlit interface.
-- `tests/`: lightweight feature tests.
+## Structure
+| Path | Purpose |
+|---|---|
+| `src/data.py` | loading and audit |
+| `src/features.py` | cleaning and feature engineering |
+| `src/models.py` | pipelines, search spaces, tuning loop, metrics |
+| `src/analysis.py` | selection, threshold, bootstrap, ablation, fairness, SHAP |
+| `train.py` | reproducible entry point |
+| `app.py` | Streamlit interface |
+| `tests/` | unit tests |
+| `reports/generated/` | every table and figure used in the report |
+| `docs/` | architecture diagram source and figures |
 
-## Important methodological notes
-1. The target is `DEFAULT_NEXT_MONTH` (1 = default, 0 = no default).
-2. A stratified random holdout is used in this baseline because the UCI dataset is cross-sectional rather than a timestamped sequence. A fixed random seed supports reproducibility.
-3. Hyperparameter search uses `RandomizedSearchCV` and optimises average precision (PR-AUC), which is informative when the positive class is less frequent.
-4. Five-fold `StratifiedKFold` cross-validation is used within the training split. Preprocessing is part of the pipeline, so imputers, scalers and encoders are fitted within each training fold.
-5. The best model is selected using its mean cross-validation PR-AUC. The held-out test set is used only for final performance reporting and is not used to choose the winner.
-6. Sensitive attributes are retained in the baseline model to reproduce the dataset's predictive task. Fairness analysis should compare group metrics and discuss whether sensitive features should be excluded or handled under an appropriate policy.
-7. Do not interpret predictions as actual lending decisions. The model is an academic decision-support prototype and may encode historical bias.
-8. Results are not pre-filled: run the pipeline and report the generated values. Never invent performance figures.
+## Headline results (6,000-customer test set, seed 42)
+| Model (tuned) | CV PR-AUC | Test PR-AUC | Test ROC-AUC |
+|---|---:|---:|---:|
+| **Hist. gradient boosting (selected)** | 0.563 | 0.560 | 0.782 |
+| Random forest | 0.560 | 0.551 | 0.776 |
+| Decision tree | 0.535 | 0.533 | 0.762 |
+| SVM (RBF, Platt-calibrated) | 0.527 | 0.506 | 0.716 |
+| Logistic regression | 0.512 | 0.503 | 0.733 |
 
-## Generated evidence
-After `python train.py --n-iter 8` completes, inspect:
-- `models/model_comparison.csv`: baseline and tuned holdout metrics for all five models (accuracy, precision, recall, F1, ROC-AUC, PR-AUC and confusion-matrix counts).
-- `models/best_model_parameters.csv`: best hyperparameters and best cross-validation PR-AUC for each tuned model.
-- `models/model_selection.txt`: selected model and the CV-only selection rule.
-- `reports/generated/dataset_audit.json` and `class_distribution.csv`: dataset audit and target-class distribution.
-- `reports/generated/model_comparison.csv` and `best_model_parameters.csv`: report-ready copies of the model results and tuning evidence.
-- `reports/generated/confusion_matrix.png`, `roc_curve.png` and `precision_recall_curve.png`: final selected model plots.
+At the cost-based threshold (0.17) the selected model finds 72.6% of defaulters and cuts expected cost by 25% versus the default 0.5 threshold. All numbers are produced by `python train.py`; see `reports/generated/`.
 
-Use the actual generated CSV values in the assessment report. Do not use the synthetic smoke-test values or invent performance scores.
-
-## Reproducibility
-Record Python/package versions, random seed, dataset version, run date, best parameters and model comparison output in the report. Commit code and documentation before the assessment deadline; the M516 brief warns that repository changes after the deadline may be treated as late work.
-
-## Academic integrity
-Use this repository only in accordance with the specific AI-assistance permission and disclosure rules given by the module tutor. Review, understand, test and be able to explain every component before submission.
+## Limitations
+Taiwanese cross-sectional data from 2005 with a random (not temporal) split; the 5:1 cost ratio is an assumption; the model is an academic prototype and not a lending decision tool.
