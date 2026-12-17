@@ -1,4 +1,3 @@
-import pandas as pd
 from fairlearn.metrics import MetricFrame, selection_rate, true_positive_rate, false_positive_rate
 
 def group_fairness_report(y_true, y_pred, sensitive_features):

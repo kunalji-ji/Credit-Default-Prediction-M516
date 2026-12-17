@@ -30,6 +30,7 @@ pytest -q                # unit tests for the feature engineering
 The dataset is included in `data/` and is downloaded from UCI if missing.
 
 Tested with Python 3.13, scikit-learn 1.9.1, pandas 3.0.5, numpy 2.5.3, shap 0.54.1, streamlit 1.68.0 (see `requirements.txt` for minimum versions).
+The saved `.joblib` models were written with these versions. If loading them fails on a much older or newer scikit-learn, run `python train.py` to rebuild them.
 
 ## Structure
 | Path | Purpose |
@@ -38,11 +39,16 @@ Tested with Python 3.13, scikit-learn 1.9.1, pandas 3.0.5, numpy 2.5.3, shap 0.5
 | `src/features.py` | cleaning and feature engineering |
 | `src/models.py` | pipelines, search spaces, tuning loop, metrics |
 | `src/analysis.py` | selection, threshold, bootstrap, ablation, fairness, SHAP |
+| `src/evaluate.py`, `src/fairness.py`, `src/explainability.py` | original helper modules, kept for reference; the pipeline now uses `src/analysis.py` (`src/fairness.py` also needs `pip install fairlearn`) |
 | `train.py` | reproducible entry point |
 | `app.py` | Streamlit interface |
 | `tests/` | unit tests |
-| `reports/generated/` | every table and figure used in the report |
-| `docs/` | architecture diagram source and figures |
+| `data/` | the UCI Excel workbook (`credit_card_clients.xls`) |
+| `models/` | saved tuned models, selected model (`best_model.joblib`) and decision threshold (`threshold.txt`) |
+| `reports/generated/` | every table and figure used in the report, plus the tuning logs |
+| `docs/` | architecture diagram source and figures; `report_results_template.md` is the original template, kept for reference |
+| `requirements.txt` | Python packages (minimum versions) |
+| `LICENSE` | MIT licence |
 
 ## Headline results (6,000-customer test set, seed 42)
 | Model (tuned) | CV PR-AUC | Test PR-AUC | Test ROC-AUC |
