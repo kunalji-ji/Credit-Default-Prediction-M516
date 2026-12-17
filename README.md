@@ -30,7 +30,7 @@ These are Figures 1 and 2 of the report. Figure 1 is `docs/figures/fig_architect
 ```bash
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python train.py          # about 25-30 min on one CPU core; resumable, every trial is logged
+python train.py          # from scratch about 25-30 min on one CPU core; resumable (every trial is logged), so with saved results it re-runs only the analysis in about a minute
 streamlit run app.py
 pytest -q                # unit tests for the feature engineering
 ```
